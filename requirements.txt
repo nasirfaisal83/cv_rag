@@ -1,0 +1,34 @@
+# Core: everything runs locally and for free (first run downloads ~3.2 GB of models once)
+numpy>=1.24
+torch>=2.2
+sentence-transformers>=3.0     # embeddings + cross-encoder reranker
+transformers>=4.43             # local LLM (Qwen2.5-1.5B-Instruct)
+accelerate>=0.30
+chromadb>=0.5                  # the vector database
+networkx>=3.0                  # the candidate / skill / city graph
+rich>=13.0                     # tables in the terminal
+pypdf>=4.0                     # read PDF CVs
+python-docx>=1.1               # read Word CVs
+
+# Demo + tests
+gradio>=5.0
+pytest>=8.0
+
+# Around the engine: validated LLM replies and settings today, the HTTP API later
+pydantic>=2.7                  # the shape of a JSON reply from the LLM (models.structured), settings
+pydantic-settings>=2.3         # cv_rag/settings.py
+fastapi>=0.115                 # the HTTP API
+uvicorn>=0.30
+httpx2>=2.16                   # what FastAPI's test client imports
+sqlalchemy>=2.1,<2.2           # the CV database (cv_rag/services/database.py)
+langgraph>=1.2,<2              # the agent's graph (cv_rag/services/agents)
+redis>=5,<7                    # the answer cache in Redis (CV_RAG_CACHE=redis)
+psycopg[binary]>=3.2,<4        # the CV database in PostgreSQL (CV_RAG_DATABASE_URL=postgresql+psycopg://…)
+opensearch-py>=2.7,<3          # OpenSearch as a second search engine (CV_RAG_SEARCH=opensearch)
+
+# Known-good versions (what this was built and measured with, Python 3.12):
+#   torch 2.2.2 · numpy 1.26.4 · transformers 4.46.3 · sentence-transformers 3.3.1 · chromadb 1.5.9 · gradio 6.17
+# The exact version of every installed package is in constraints.txt. To install without moving any of them:
+#   uv pip install --python .venv/bin/python -r requirements.txt -c constraints.txt
+# Intel Macs: PyTorch stopped at 2.2.2 there, which needs numpy<2, transformers<5, pandas 2.2.x:
+#   pip install torch==2.2.2 "numpy<2" transformers==4.46.3 sentence-transformers==3.3.1 pandas==2.2.3

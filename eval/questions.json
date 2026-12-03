@@ -1,0 +1,21 @@
+{
+  "about": "Evaluation set over data/ (invented CVs). expected = doc_ids that must be retrieved (all of them for list questions); stale = doc_ids that must NOT appear (outdated versions); refuse = nothing in the CVs answers it; history = earlier questions, replayed so a follow-up gets real conversation memory. answer_contains is checked only when answers are generated.",
+  "k": 3,
+  "questions": [
+    {"id": "q01", "type": "exact",      "question": "What did Fadi Khalil build at Cedar Payments?", "expected": ["cand-014"], "answer_contains": ["onboarding"]},
+    {"id": "q02", "type": "exact",      "question": "Which candidate built a RAG assistant over support articles?", "expected": ["cand-004"], "answer_contains": ["Lina"]},
+    {"id": "q03", "type": "paraphrase", "question": "Who has built systems that suggest products to online shoppers?", "expected": ["cand-011"], "answer_contains": ["Daniel"]},
+    {"id": "q04", "type": "paraphrase", "question": "Who made a website much faster to load?", "expected": ["cand-005"], "answer_contains": ["Eitan"]},
+    {"id": "q05", "type": "follow-up",  "question": "And where did he study?", "history": ["Who made a website much faster to load?"], "expected": ["cand-005"], "answer_contains": ["ootcamp"]},
+    {"id": "q06", "type": "list",       "question": "Which candidates know Kubernetes?", "expected": ["cand-003", "cand-004", "cand-009", "cand-011"]},
+    {"id": "q07", "type": "list",       "question": "Which candidates have worked with Kafka?", "expected": ["cand-006", "cand-007", "cand-009"]},
+    {"id": "q08", "type": "list",       "question": "Which candidates are based in Nazareth?", "expected": ["cand-001", "cand-010", "cand-019"]},
+    {"id": "q09", "type": "version",    "question": "What does Tamar Klein mainly program in?", "expected": ["cand-009"], "stale": ["cand-009-2023"], "answer_contains": ["Go"]},
+    {"id": "q10", "type": "version",    "question": "How many years of experience does Rania Khoury have?", "expected": ["cand-017"], "stale": ["cand-017-2024"], "answer_contains": ["5"]},
+    {"id": "q11", "type": "filter",     "question": "Who in Haifa has at least 5 years of experience?", "expected": ["cand-003", "cand-004", "cand-008", "cand-011", "cand-014", "cand-017"]},
+    {"id": "q15", "type": "refuse",     "question": "Which candidate has a pilot licence?", "refuse": true},
+    {"id": "q16", "type": "refuse",     "question": "Who has worked at Google?", "refuse": true},
+    {"id": "q17", "type": "follow-up",  "question": "Which of them knows Kafka?", "history": ["Which candidates know Kubernetes?"], "expected": ["cand-009"], "answer_contains": ["Tamar"]},
+    {"id": "q18", "type": "refuse",     "question": "Which of them has a pilot licence?", "history": ["Which candidates know Kubernetes?"], "refuse": true}
+  ]
+}

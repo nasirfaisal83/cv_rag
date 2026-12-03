@@ -1,0 +1,14 @@
+# Who has which role. Only two users exist (secrets/opensearch/internal_users.yml): admin and cv_rag.
+_meta:
+  type: "rolesmapping"
+  config_version: 2
+
+all_access:
+  reserved: false
+  users:
+    - "admin"
+
+cv_rag_role:
+  reserved: false
+  users:
+    - "cv_rag"

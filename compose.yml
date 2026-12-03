@@ -1,0 +1,336 @@
+# Optional services around cv_rag. Each is switched on on its own, with a profile:
+#   make secrets      the passwords, once (secrets/, git-ignored)
+#   make up-cache     Redis: the answer cache                    (profile cache)
+#   make up-db        PostgreSQL: the CV database                (profile db)
+#   make up-app       the API, in its own container              (profile app)
+#   make up-search    OpenSearch: a second search engine         (profile search)
+#   make up-trace     Langfuse: every question as a timeline     (profile trace, six containers)
+# Every port is published on 127.0.0.1 only: nothing here can be reached from another machine.
+# No password is written in this file: each service reads its own from a file (compose secrets).
+name: cv_rag
+
+# What the two Langfuse containers are told that is not a secret. Their secrets (the database address with its
+# password, the keys, the login's password) are in secrets/langfuse/langfuse.env, which each reads from a mounted
+# file at its start (see their entrypoint): they are in no `docker inspect` and not in this file.
+x-langfuse-env: &langfuse-env
+  NEXTAUTH_URL: http://127.0.0.1:${CV_RAG_LANGFUSE_PORT:-3000}
+  HOSTNAME: 0.0.0.0                                # listen inside the container on every address: its health check asks 127.0.0.1
+  TELEMETRY_ENABLED: "false"                       # no usage statistics to Langfuse's makers
+  LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  LANGFUSE_S3_BATCH_EXPORT_ENABLED: "false"
+  REDIS_HOST: langfuse-redis
+  REDIS_PORT: "6379"
+
+x-langfuse-needs: &langfuse-needs
+  langfuse-postgres: {condition: service_healthy}
+  langfuse-redis: {condition: service_healthy}
+  clickhouse: {condition: service_healthy}
+  langfuse-minio: {condition: service_healthy}
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    profiles: [cache]
+    command: ["redis-server", "/run/secrets/redis_conf"]
+    secrets: [redis_conf]
+    ports: ["127.0.0.1:6379:6379"]
+    mem_limit: 128m
+    read_only: true
+    tmpfs: [/data]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:                     # healthy = up AND asking for a password
+      test: ["CMD-SHELL", "redis-cli ping 2>&1 | grep -q NOAUTH"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: [db]
+    environment:
+      POSTGRES_USER: cv_rag
+      POSTGRES_DB: cv_rag
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    mem_limit: 256m
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cv_rag -d cv_rag"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.3
+    profiles: [search]
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"            # no demo users, no demo certificates: ours (make secrets)
+      DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+      bootstrap.memory_lock: "false"
+    volumes:
+      - ./docker/opensearch.yml:/usr/share/opensearch/config/opensearch.yml:ro
+      - ./docker/opensearch-security/roles.yml:/usr/share/opensearch/config/opensearch-security/roles.yml:ro
+      - ./docker/opensearch-security/roles_mapping.yml:/usr/share/opensearch/config/opensearch-security/roles_mapping.yml:ro
+      - ./secrets/opensearch/internal_users.yml:/usr/share/opensearch/config/opensearch-security/internal_users.yml:ro
+      - ./secrets/opensearch/root-ca.pem:/usr/share/opensearch/config/certs/root-ca.pem:ro
+      - ./secrets/opensearch/node.pem:/usr/share/opensearch/config/certs/node.pem:ro
+      - ./secrets/opensearch/node-key.pem:/usr/share/opensearch/config/certs/node-key.pem:ro
+      - ./secrets/opensearch/admin.pem:/usr/share/opensearch/config/certs/admin.pem:ro
+      - ./secrets/opensearch/admin-key.pem:/usr/share/opensearch/config/certs/admin-key.pem:ro
+      - osdata:/usr/share/opensearch/data
+    ports: ["127.0.0.1:9200:9200"]                   # 9600 (performance analyzer) is not published
+    mem_limit: 1536m
+    ulimits:
+      nofile: {soft: 65536, hard: 65536}
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:                     # healthy = up, on TLS, AND asking for credentials
+      test: ["CMD-SHELL", "curl -s --cacert /usr/share/opensearch/config/certs/root-ca.pem -o /dev/null -w '%{http_code}' https://localhost:9200 | grep -q 401"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: cv_rag-api:local
+    profiles: [app]
+    env_file:                        # keys (OPENAI_API_KEY, CV_RAG_API_KEY_HASHES, CV_RAG_LLM) reach the container at run time only
+      - path: .env
+        required: false
+    environment:                     # what is different inside the container wins over .env
+      CV_RAG_INDEX_DIR: /index                                  # fixed: .env is written for this machine, not for the container
+      CV_RAG_DATA_DIR: /data
+      CV_RAG_API_HOST: 0.0.0.0
+      CV_RAG_API_PORT: "8000"
+      CV_RAG_LLM: ${CV_RAG_LLM:-none}                           # from .env, or the shell for one run (openai | none)
+      CV_RAG_API_KEY_HASHES: ${CV_RAG_API_KEY_HASHES:-}         # from .env, or the shell for one run
+      CV_RAG_CACHE: ${CV_RAG_APP_CACHE:-memory}                 # memory | redis (with make up-cache)
+      CV_RAG_REDIS_URL: redis://redis:6379/0
+      CV_RAG_REDIS_PASSWORD_FILE: /run/secrets/redis_password
+      CV_RAG_DATABASE_URL: ${CV_RAG_APP_DATABASE_URL:-}         # empty: SQLite inside the index volume
+      CV_RAG_DATABASE_PASSWORD_FILE: /run/secrets/postgres_password
+      CV_RAG_TRACE_DIR: /traces
+      CV_RAG_SEARCH: ${CV_RAG_APP_SEARCH:-local}               # local | opensearch (with make up-search)
+      CV_RAG_OPENSEARCH_URL: ${CV_RAG_APP_OPENSEARCH_URL:-}     # https://opensearch:9200 with make up-search
+      CV_RAG_OPENSEARCH_PASSWORD_FILE: /run/secrets/opensearch_password
+      CV_RAG_OPENSEARCH_CA_FILE: /run/secrets/opensearch_ca
+      CV_RAG_LANGFUSE_URL: http://langfuse-web:3000             # Langfuse beside it (make up-trace); used when CV_RAG_TRACE names it
+      CV_RAG_LANGFUSE_PUBLIC_KEY_FILE: /run/secrets/langfuse_public_key
+      CV_RAG_LANGFUSE_SECRET_KEY_FILE: /run/secrets/langfuse_secret_key
+    secrets: [redis_password, postgres_password, opensearch_password, opensearch_ca, langfuse_public_key, langfuse_secret_key]
+    volumes:
+      - ./data:/data:ro              # the CVs, read only
+      - cv_index:/index              # the container's own index: never the one on this machine
+      - cv_traces:/traces
+    ports: ["127.0.0.1:8000:8000"]
+    mem_limit: 2g
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # ---- Langfuse (profile trace). Only its page has a port on this machine. The four services it stores in, and
+  # its worker, are on a network with no way out (trace, internal): what they hold can go nowhere. The page's
+  # container needs the ordinary network for its port; the addresses it would call are pointed at nothing.
+  langfuse-postgres:                 # Langfuse's own settings: its login, its project, its keys
+    image: postgres:16-alpine
+    profiles: [trace]
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_DB: langfuse
+      POSTGRES_PASSWORD_FILE: /run/secrets/langfuse_postgres_password
+    secrets: [langfuse_postgres_password]
+    volumes: [lf_pgdata:/var/lib/postgresql/data]
+    networks: [trace]
+    mem_limit: 256m
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse -d langfuse"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  langfuse-redis:                    # its job queues
+    image: redis:7.4-alpine
+    profiles: [trace]
+    command: ["redis-server", "/run/secrets/langfuse_redis_conf"]
+    secrets: [langfuse_redis_conf]
+    networks: [trace]
+    mem_limit: 128m
+    read_only: true
+    tmpfs: [/data]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping 2>&1 | grep -q NOAUTH"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  clickhouse:                        # the traces themselves
+    image: clickhouse/clickhouse-server:26.3.62.3
+    profiles: [trace]
+    user: "101:101"
+    entrypoint: ["sh", "-c", "sh /sweep-rows.sh & exec /entrypoint.sh"]      # the server, and beside it the loop that makes deletes real
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD_FILE: /run/secrets/langfuse_clickhouse_password
+    secrets: [langfuse_clickhouse_password]
+    volumes:
+      - ./docker/clickhouse-small.xml:/etc/clickhouse-server/config.d/small.xml:ro
+      - ./docker/langfuse-sweep-rows.sh:/sweep-rows.sh:ro
+      - lf_chdata:/var/lib/clickhouse
+    tmpfs: [/var/log/clickhouse-server]              # its log can quote a failed query: kept in memory only
+    networks: [trace]
+    mem_limit: 2g
+    ulimits:
+      nofile: {soft: 262144, hard: 262144}
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  langfuse-minio:                    # every trace as it arrived, before it is read into ClickHouse
+    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    profiles: [trace]
+    # the bucket, the loop that removes each raw upload after ten minutes, and the server
+    entrypoint: ["sh", "-c", "mkdir -p /data/langfuse && { sh /sweep-files.sh & } && exec minio server --address :9000 --console-address :9001 /data"]
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/langfuse_minio_password
+    secrets: [langfuse_minio_password]
+    volumes:
+      - ./docker/langfuse-sweep-files.sh:/sweep-files.sh:ro
+      - lf_minio:/data
+    networks: [trace]
+    mem_limit: 512m                  # it reached 215 MB after 27 traced chat turns (measured, phase 11)
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  langfuse-worker:                   # reads what arrived into ClickHouse; carries out deletes
+    image: langfuse/langfuse-worker:4.82.0
+    profiles: [trace]
+    depends_on:                      # after the page's container: that one makes the tables at the first start. A worker that
+      <<: *langfuse-needs            # starts before they exist cannot store the model prices, and then no call has a cost
+      langfuse-web: {condition: service_healthy}                                                    # (measured, phase 11)
+    entrypoint: ["dumb-init", "--", "sh", "-c", "set -a; . /run/secrets/langfuse_env; set +a; exec ./worker/entrypoint.sh \"$$@\"", "sh"]
+    command: ["node", "worker/dist/index.js"]
+    environment:
+      <<: *langfuse-env
+      QUEUE_CONSUMER_V4_LEGACY_API_USAGE_QUEUE_IS_ENABLED: "false"     # a job that reads ClickHouse's query log, which is off here
+    secrets: [langfuse_env]
+    networks: [trace]
+    mem_limit: 1g
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3030/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  langfuse-web:                      # the page, and the address traces are sent to
+    image: langfuse/langfuse:4.82.0
+    profiles: [trace]
+    depends_on: *langfuse-needs
+    entrypoint: ["dumb-init", "--", "sh", "-c", "set -a; . /run/secrets/langfuse_env; set +a; exec ./web/entrypoint.sh \"$$@\"", "sh"]
+    command: ["node", "./web/server.js", "--keepAliveTimeout", "110000"]
+    environment:
+      <<: *langfuse-env
+      NODE_OPTIONS: --max-old-space-size=1100        # Node would stop at half the container's memory, and the page needs more to start
+      AUTH_DISABLE_SIGNUP: "true"                    # one login, made at the first start; nobody can add another
+      LANGFUSE_DISABLE_SIGNUP_ONBOARDING: "true"
+      LANGFUSE_INIT_ORG_ID: cv-rag
+      LANGFUSE_INIT_ORG_NAME: cv_rag
+      LANGFUSE_INIT_PROJECT_ID: cv-rag
+      LANGFUSE_INIT_PROJECT_NAME: cv_rag
+      LANGFUSE_INIT_USER_EMAIL: hr@cv-rag.local      # a made-up address: the login's name, it receives nothing
+      LANGFUSE_INIT_USER_NAME: HR
+    extra_hosts:                     # what Langfuse's server would call (statistics, the list of releases): nowhere
+      - "eu.posthog.com:127.0.0.1"
+      - "us.posthog.com:127.0.0.1"
+      - "langfuse.com:127.0.0.1"
+      - "static.langfuse.com:127.0.0.1"
+    secrets: [langfuse_env]
+    networks: [trace, default]
+    ports: ["127.0.0.1:${CV_RAG_LANGFUSE_PORT:-3000}:3000"]
+    mem_limit: 1536m
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/api/public/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+networks:
+  trace:
+    internal: true                   # no way out of this network: what Langfuse stores can be sent nowhere
+
+secrets:
+  redis_conf:
+    file: ./secrets/redis.conf
+  redis_password:
+    file: ./secrets/redis_password
+  postgres_password:
+    file: ./secrets/postgres_password
+  opensearch_password:
+    file: ./secrets/opensearch/cv_rag_password
+  opensearch_ca:
+    file: ./secrets/opensearch/root-ca.pem
+  langfuse_public_key:
+    file: ./secrets/langfuse/public_key
+  langfuse_secret_key:
+    file: ./secrets/langfuse/secret_key
+  langfuse_env:
+    file: ./secrets/langfuse/langfuse.env
+  langfuse_postgres_password:
+    file: ./secrets/langfuse/postgres_password
+  langfuse_redis_conf:
+    file: ./secrets/langfuse/redis.conf
+  langfuse_clickhouse_password:
+    file: ./secrets/langfuse/clickhouse_password
+  langfuse_minio_password:
+    file: ./secrets/langfuse/minio_password
+
+volumes:
+  pgdata:
+  osdata:
+  cv_index:
+  cv_traces:
+  lf_pgdata:
+  lf_chdata:
+  lf_minio:

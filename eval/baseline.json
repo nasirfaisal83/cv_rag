@@ -1,0 +1,70 @@
+{
+ "about": "Quality columns of `python -m cv_rag compare` with the real models. Compare with: compare --check <this file>",
+ "questions": 15,
+ "rows": {
+  "naive": {
+   "hit@k": 0.67,
+   "recall@k": 0.62,
+   "mrr": 0.53,
+   "refusals": "0/3",
+   "stale": 2,
+   "passed": "6/15"
+  },
+  "+sections": {
+   "hit@k": 0.83,
+   "recall@k": 0.69,
+   "mrr": 0.58,
+   "refusals": "0/3",
+   "stale": 2,
+   "passed": "5/15"
+  },
+  "+follow-ups": {
+   "hit@k": 0.75,
+   "recall@k": 0.6,
+   "mrr": 0.56,
+   "refusals": "0/3",
+   "stale": 2,
+   "passed": "4/15"
+  },
+  "+hybrid": {
+   "hit@k": 0.83,
+   "recall@k": 0.62,
+   "mrr": 0.62,
+   "refusals": "0/3",
+   "stale": 2,
+   "passed": "4/15"
+  },
+  "+rerank": {
+   "hit@k": 0.92,
+   "recall@k": 0.78,
+   "mrr": 0.79,
+   "refusals": "0/3",
+   "stale": 2,
+   "passed": "5/15"
+  },
+  "+filters": {
+   "hit@k": 0.92,
+   "recall@k": 0.81,
+   "mrr": 0.88,
+   "refusals": "0/3",
+   "stale": 0,
+   "passed": "8/15"
+  },
+  "+graph": {
+   "hit@k": 1.0,
+   "recall@k": 1.0,
+   "mrr": 1.0,
+   "refusals": "0/3",
+   "stale": 0,
+   "passed": "12/15"
+  },
+  "full": {
+   "hit@k": 1.0,
+   "recall@k": 1.0,
+   "mrr": 1.0,
+   "refusals": "2/3",
+   "stale": 0,
+   "passed": "14/15"
+  }
+ }
+}

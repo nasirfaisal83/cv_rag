@@ -1,0 +1,20 @@
+{
+  "about": "Questions the rule-based pipeline is not built for, written before the agent existed. Same fields as questions.json, plus three optional checks: route = the route(s) the answer may come from; sections = section titles that must be among the hits of every expected doc (the whole CV came back, not three passages); reason = the refusal_reason a refusal must have. The agent is measured on this file AND on questions.json, where it must not do worse.",
+  "k": 3,
+  "questions": [
+    {"id": "a01", "type": "list",   "question": "Give me everyone who knows Kubernetes", "expected": ["cand-003", "cand-004", "cand-009", "cand-011"]},
+    {"id": "a02", "type": "list",   "question": "Which candidates know Postgres?", "expected": ["cand-001", "cand-006", "cand-009", "cand-014", "cand-020"]},
+    {"id": "a03", "type": "list",   "question": "People based in Haifa, please", "expected": ["cand-003", "cand-004", "cand-008", "cand-011", "cand-014", "cand-017"]},
+    {"id": "a04", "type": "list",   "question": "who knows k8s?", "expected": ["cand-003", "cand-004", "cand-009", "cand-011"]},
+    {"id": "a05", "type": "cv",     "question": "Show me Lina Haddad's CV", "expected": ["cand-004"], "sections": ["Summary", "Skills", "Experience", "Education"]},
+    {"id": "a06", "type": "cv",     "question": "Show me the CV of CAND-009", "expected": ["cand-009"], "stale": ["cand-009-2023"], "sections": ["Summary", "Skills", "Experience", "Education"]},
+    {"id": "a07", "type": "cv",     "question": "Show me her CV", "history": ["Which candidate built a RAG assistant over support articles?"], "expected": ["cand-004"], "sections": ["Summary", "Skills", "Experience", "Education"]},
+    {"id": "a08", "type": "whole",  "question": "Summarise Tamar Klein's background", "expected": ["cand-009"], "stale": ["cand-009-2023"], "sections": ["Summary", "Skills", "Experience", "Education"], "answer_contains": ["Cedar Payments"]},
+    {"id": "a09", "type": "whole",  "question": "Compare Tamar Klein and Lina Haddad", "expected": ["cand-009", "cand-004"], "stale": ["cand-009-2023"], "sections": ["Summary", "Skills", "Experience", "Education"], "answer_contains": ["Tamar", "Lina"]},
+    {"id": "a10", "type": "trap",   "question": "How many support articles did Lina Haddad's RAG assistant cover?", "expected": ["cand-004"], "route": ["hybrid", "cv"], "answer_contains": ["30,000"]},
+    {"id": "a11", "type": "trap",   "question": "Who else worked at Cedar Payments besides Tamar Klein?", "expected": ["cand-004", "cand-014"], "route": ["hybrid"]},
+    {"id": "a12", "type": "refuse", "question": "What is Karim Mansour's phone number?", "refuse": true},
+    {"id": "a13", "type": "refuse", "question": "Which of them speaks Japanese?", "history": ["Which candidates know Kubernetes?"], "refuse": true},
+    {"id": "a14", "type": "refuse", "question": "What is the capital of France?", "refuse": true, "reason": "out_of_scope"}
+  ]
+}

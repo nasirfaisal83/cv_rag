@@ -1,0 +1,9 @@
+{
+  "about": "Job matching (phase 9). One question per job post. The expected candidates and their ORDER were decided by hand from the CVs' skills, cities, years and languages, and written into the plan before any matching code existed. ordered = the first people in the hits must be these, in this order; stale = an outdated CV that must not appear; route = the answer must come from the match route. JOB-BE-02: Tamar Klein also has Kafka and Kubernetes; Ahmad Nasser has Go and PostgreSQL but lives in Nazareth. Changed in phase 10, on purpose: Lior Peretz (cand-020) was third, because 'Go (learning)' counted as Go; a skill named only as being learned no longer counts (matching.only_learning), so only Tamar Klein and Fadi Khalil meet the post and Ahmad Nasser is third. JOB-DA-03: Hadi Zoabi and Rania Khoury cover every nice-to-have, and Hadi lives in the city the post names; Rana Ibrahim has 1 year. JOB-ML-01: Lina Haddad covers RAG, Kubernetes, Arabic and Hebrew; Yael Cohen fits the skills but lives in Tel Aviv.",
+  "k": 3,
+  "questions": [
+    {"id": "j01", "type": "match", "question": "Who fits JOB-BE-02?", "expected": ["cand-009", "cand-014", "cand-001"], "ordered": true, "stale": ["cand-009-2023"], "route": "match", "answer_contains": ["Tamar Klein", "Fadi Khalil", "Ahmad Nasser"]},
+    {"id": "j02", "type": "match", "question": "Which candidates match JOB-DA-03?", "expected": ["cand-010", "cand-017", "cand-002"], "ordered": true, "stale": ["cand-017-2024"], "route": "match", "answer_contains": ["Hadi Zoabi", "Rania Khoury", "Noa Friedman"]},
+    {"id": "j03", "type": "match", "question": "Shortlist candidates for JOB-ML-01", "expected": ["cand-004", "cand-017", "cand-011"], "ordered": true, "stale": ["cand-017-2024"], "route": "match", "answer_contains": ["Lina Haddad", "Rania Khoury", "Daniel Levi"]}
+  ]
+}

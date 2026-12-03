@@ -1,0 +1,1505 @@
+{
+ "no_answer/q01": {
+  "query": "What did Fadi Khalil build at Cedar Payments?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Fadi Khalil · cand-014.md › Summary) Backend engineer, five years, Go for services and Python for tooling. Built the merchant onboarding platform at Cedar Payments.\n\n[2] (Fadi Khalil · cand-014.md › Experience) **Backend Engineer, Cedar Payments** (2022–present)\n\n- Built the merchant onboarding platform in Go and PostgreSQL; onboarding time dropped from 5 days to 1.\n- Wrote Python tools for fraud-team data exports.\n\n**Software Engineer, Olive Cloud** (2021–2022)\n\n- Serverless APIs on AWS Lambda.\n\n[3] (Fadi Khalil · cand-014.md › Skills) Go, Python, PostgreSQL, Redis, Docker, AWS Lambda\n\nQuestion: What did Fadi Khalil build at Cedar Payments?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-014#1",
+    1,
+    3.3333,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-014#3",
+    2,
+    3.3333,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-014#2",
+    3,
+    -3.3333,
+    "hybrid → rerank (was #5)"
+   ]
+  ]
+ },
+ "no_answer/q02": {
+  "query": "Which candidate built a RAG assistant over support articles?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 7.14,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Lina Haddad · cand-004.md › Experience) **Senior ML Engineer, Orbit Health** (2021–present)\n\n- Built a RAG assistant over 30,000 support articles in Arabic, Hebrew and English; answer accuracy went from 61% to 84% after adding hybrid search and a reranker.\n- Serves PyTorch models on Kubernetes with MLflow tracking and drift alerts.\n- Mentors three junior engineers.\n\n**ML Engineer, Cedar Payments** (2019–2021)\n\n- Trained and deployed the card-fraud model in PyTorch; false positives dropped by 22%.\n- Wrote the feature pipeline in Python and SQL.\n\n[2] (Lina Haddad · cand-004.md › Summary) Machine learning engineer with seven years of shipping models to production, from training to monitoring. Recently built a retrieval-augmented (RAG) assistant for support agents in Arabic and Hebrew.\n\n[3] (Rania Khoury · cand-017.md › Experience) **ML Engineer, Vertex Robotics** (2024–present)\n\n- Built a RAG assistant over 8,000 maintenance manuals; technicians find answers in 30 seconds instead of 10 minutes.\n- Fine-tuned a 1.5B model for Arabic and Hebrew ticket routing and served it with BentoML and Docker.\n- Set up an offline evaluation set of 300 questions.\n\n**Data Analyst, Orbit Health** (2021–2024)\n\n- SQL and Tableau dashboards; moved to ML projects in her last year.\n\nQuestion: Which candidate built a RAG assistant over support articles?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-004#3",
+    1,
+    7.1429,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-004#1",
+    2,
+    1.4286,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-017#3",
+    3,
+    1.4286,
+    "hybrid → rerank (was #4)"
+   ]
+  ]
+ },
+ "no_answer/q03": {
+  "query": "Who has built systems that suggest products to online shoppers?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Daniel Levi · cand-011.md › Experience) **ML Engineer, Lumen Retail** (2021–present)\n\n- Built the product-recommendation engine in PyTorch; click-through rate up 14%.\n- Owns the ranking-model training on Airflow and serving on Kubernetes.\n- Introduced a feature store shared by four teams.\n\n**Data Scientist, Sahar Games** (2019–2021)\n\n- Built churn and next-purchase models.\n\n[2] (Dina Hassan · cand-019.md › Experience) **QA Automation Engineer, Olive Cloud** (2024–present)\n\n- Built the Playwright end-to-end suite of 400 tests that runs on every pull request.\n\n[3] (Sami Awad · cand-007.md › Experience) **Senior Data Engineer, Zaitoun Telecom** (2021–present)\n\n- Built the Spark and Airflow pipelines that process 2 TB of call records a day.\n- Streams network events through Kafka into Redshift.\n- Introduced dbt tests; broken dashboards went from weekly to rare.\n\n**Data Engineer, Sahar Games** (2019–2021)\n\n- Built the player-event warehouse on AWS.\n\nQuestion: Who has built systems that suggest products to online shoppers?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-011#3",
+    1,
+    -3.3333,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-019#3",
+    2,
+    -6.6667,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-007#3",
+    3,
+    -6.6667,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_answer/q04": {
+  "query": "Who made a website much faster to load?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -6.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Eitan Barak · cand-005.md › Experience) **Frontend Developer, Mosaic Media** (2024–present)\n\n- Rebuilt the article page in Next.js; load time dropped from 4.1 s to 1.6 s.\n- Led the WCAG audit and fixed 120 accessibility issues.\n\n[2] (Omar Saleh · cand-008.md › Profile) CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French\n\n[3] (Eitan Barak · cand-005.md › Education) Bootcamp graduate, full-stack web development, 2023\n\nQuestion: Who made a website much faster to load?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-005#3",
+    1,
+    -6.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-008#0",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-005#4",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_answer/q05": {
+  "query": "And where did he study?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-005)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-005"
+  ],
+  "prompt": "CV passages:\n[1] (Eitan Barak · cand-005.md › Education) Bootcamp graduate, full-stack web development, 2023\n\n[2] (Eitan Barak · cand-005.md › Profile) CAND-005 · Jerusalem · 2 years of experience · Languages: Hebrew, English\n\n[3] (Eitan Barak · cand-005.md › Summary) Frontend developer who cares about accessibility and fast pages.\n\nQuestion: And where did he study?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-005#4",
+    1,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-005#0",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-005#1",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_answer/q06": {
+  "query": "Which candidates know Kubernetes?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Summary) Platform engineer for eight years. Runs Kubernetes clusters for teams that do not want to think about Kubernetes.\n\n[2] (Lina Haddad · cand-004.md › Skills) Python, PyTorch, MLflow, Kubernetes, Docker, RAG, LLM evaluation, SQL\n\n[3] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[4] (Daniel Levi · cand-011.md › Skills) Python, PyTorch, recommender systems, feature stores, Airflow, Kubernetes, Spark\n\nQuestion: Which candidates know Kubernetes?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-003#1",
+    1,
+    0.2239,
+    "graph: kubernetes → cand-003"
+   ],
+   [
+    "cand-004#2",
+    2,
+    0.1443,
+    "graph: kubernetes → cand-004"
+   ],
+   [
+    "cand-009#2",
+    3,
+    0.2309,
+    "graph: kubernetes → cand-009"
+   ],
+   [
+    "cand-011#2",
+    4,
+    0.2264,
+    "graph: kubernetes → cand-011"
+   ]
+  ]
+ },
+ "no_answer/q07": {
+  "query": "Which candidates have worked with Kafka?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Maya Shapiro · cand-006.md › Education) B.Sc. Computer Science, Ben-Gurion University, 2020\n\n[2] (Sami Awad · cand-007.md › Summary) Data engineer who builds pipelines that run every night without anyone noticing them.\n\n[3] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\nQuestion: Which candidates have worked with Kafka?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-006#4",
+    1,
+    0.2721,
+    "graph: kafka → cand-006"
+   ],
+   [
+    "cand-007#1",
+    2,
+    0.2182,
+    "graph: kafka → cand-007"
+   ],
+   [
+    "cand-009#2",
+    3,
+    0.3463,
+    "graph: kafka → cand-009"
+   ]
+  ]
+ },
+ "no_answer/q08": {
+  "query": "Which candidates are based in Nazareth?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only, city=Nazareth",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Ahmad Nasser · cand-001.md › Skills) Go, PostgreSQL, gRPC, Redis, Docker, REST API design\n\n[2] (Hadi Zoabi · cand-010.md › Experience) **Data Analyst, Orbit Health** (2023–present)\n\n- Built the clinic wait-time report in Power BI; average waiting time fell by 11 minutes after the changes it showed.\n- Writes SQL against the patient-visit warehouse.\n\n**Junior Analyst, Zaitoun Telecom** (2022–2023)\n\n- Automated monthly churn reports with Python.\n\n[3] (Dina Hassan · cand-019.md › Skills) Python, Playwright, Selenium, pytest, CI pipelines\n\nQuestion: Which candidates are based in Nazareth?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-001#2",
+    1,
+    0.1359,
+    "graph: nazareth → cand-001"
+   ],
+   [
+    "cand-010#3",
+    2,
+    0.3709,
+    "graph: nazareth → cand-010"
+   ],
+   [
+    "cand-019#2",
+    3,
+    0.1609,
+    "graph: nazareth → cand-019"
+   ]
+  ]
+ },
+ "no_answer/q09": {
+  "query": "What does Tamar Klein mainly program in?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 0.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Tamar Klein · cand-009.md › Profile) CAND-009 · Tel Aviv · 6 years of experience · Languages: Hebrew, English\n\n[2] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[3] (Tamar Klein · cand-009.md › Education) B.Sc. Computer Science, Hebrew University of Jerusalem, 2020\n\nQuestion: What does Tamar Klein mainly program in?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-009#0",
+    1,
+    0.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#2",
+    2,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-009#4",
+    3,
+    0.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_answer/q10": {
+  "query": "How many years of experience does Rania Khoury have?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 6.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Rania Khoury · cand-017.md › Profile) CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\n[2] (Rania Khoury · cand-017.md › Summary) Machine learning engineer, five years in data and ML, the last two shipping LLM features: RAG over internal documents and fine-tuned small models served with BentoML.\n\n[3] (Rania Khoury · cand-017.md › Experience) **ML Engineer, Vertex Robotics** (2024–present)\n\n- Built a RAG assistant over 8,000 maintenance manuals; technicians find answers in 30 seconds instead of 10 minutes.\n- Fine-tuned a 1.5B model for Arabic and Hebrew ticket routing and served it with BentoML and Docker.\n- Set up an offline evaluation set of 300 questions.\n\n**Data Analyst, Orbit Health** (2021–2024)\n\n- SQL and Tableau dashboards; moved to ML projects in her last year.\n\nQuestion: How many years of experience does Rania Khoury have?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-017#0",
+    1,
+    6.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-017#1",
+    2,
+    2.0,
+    "hybrid → rerank (was #5)"
+   ],
+   [
+    "cand-017#3",
+    3,
+    2.0,
+    "hybrid → rerank (was #15)"
+   ]
+  ]
+ },
+ "no_answer/q11": {
+  "query": "Who in Haifa has at least 5 years of experience?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only, city=Haifa, years>=5",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Profile) CAND-003 · Haifa · 8 years of experience · Languages: Arabic, Hebrew, English\n\n[2] (Lina Haddad · cand-004.md › Profile) CAND-004 · Haifa · 7 years of experience · Languages: Arabic, Hebrew, English\n\n[3] (Omar Saleh · cand-008.md › Profile) CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French\n\n[4] (Daniel Levi · cand-011.md › Profile) CAND-011 · Haifa · 6 years of experience · Languages: Hebrew, English\n\n[5] (Fadi Khalil · cand-014.md › Profile) CAND-014 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\n[6] (Rania Khoury · cand-017.md › Profile) CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\nQuestion: Who in Haifa has at least 5 years of experience?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-003#0",
+    1,
+    0.4238,
+    "graph: haifa → cand-003"
+   ],
+   [
+    "cand-004#0",
+    2,
+    0.4036,
+    "graph: haifa → cand-004"
+   ],
+   [
+    "cand-008#0",
+    3,
+    0.404,
+    "graph: haifa → cand-008"
+   ],
+   [
+    "cand-011#0",
+    4,
+    0.4124,
+    "graph: haifa → cand-011"
+   ],
+   [
+    "cand-014#0",
+    5,
+    0.4959,
+    "graph: haifa → cand-014"
+   ],
+   [
+    "cand-017#0",
+    6,
+    0.4959,
+    "graph: haifa → cand-017"
+   ]
+  ]
+ },
+ "no_answer/q15": {
+  "query": "Which candidate has a pilot licence?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Daniel Levi · cand-011.md › Summary) ML engineer, six years building recommender systems that run in production: candidate generation, ranking models and the pipelines around them.\n\n[2] (Maya Shapiro · cand-006.md › Experience) **Backend Engineer, Harbor Bank** (2021–present)\n\n- Built the event-driven transfer service on Kafka and Spring Boot.\n- Designed the PostgreSQL schema for the new loans ledger.\n\n**Software Developer, Atlas Logistics** (2020–2021)\n\n- Maintained the Java route-planning service.\n\n[3] (Sami Awad · cand-007.md › Education) B.Sc. Computer Engineering, University of Jordan, 2019\n\nQuestion: Which candidate has a pilot licence?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-011#1",
+    1,
+    -3.3333,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-006#3",
+    2,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-007#4",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_answer/q16": {
+  "query": "Who has worked at Google?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 0.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Omar Saleh · cand-008.md › Experience) **Research Scientist, Vertex Robotics** (2020–present)\n\n- Designed a grasp-detection model in TensorFlow; 3 papers at CVPR and ICCV.\n- Built research prototypes; production deployment was done by the platform team.\n\n**Postdoctoral Researcher, University of Haifa** (2017–2020)\n\n- Worked on 3D scene understanding.\n\n[2] (Karim Mansour · cand-003.md › Education) B.Sc. Software Engineering, Technion, 2018\n\n[3] (job-ml-01 · job-ml-01.md › Profile) Location: Haifa (hybrid)\n\nYou will own the models behind our support assistant: retrieval, ranking and evaluation.\n\nQuestion: Who has worked at Google?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-008#3",
+    1,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-003#4",
+    2,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "job-ml-01#0",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_answer/q17": {
+  "query": "Which of them knows Kafka?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-003, cand-004, cand-009, cand-011)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-003",
+   "cand-004",
+   "cand-009",
+   "cand-011"
+  ],
+  "prompt": "CV passages:\n[1] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[2] (Tamar Klein · cand-009.md › Experience) **Senior Backend Engineer, Cedar Payments** (2022–present)\n\n- Rewrote the payment-routing service in Go; p99 latency fell from 180 ms to 40 ms.\n- Owns the Kafka event bus for 30 services.\n- Runs services on Kubernetes with OpenTelemetry tracing.\n\n**Backend Engineer, Mosaic Media** (2020–2022)\n\n- Built the comments service in Go and PostgreSQL.\n\n[3] (Tamar Klein · cand-009.md › Summary) Backend engineer, six years, the last four in Go. Builds high-throughput services on Kafka and PostgreSQL and runs them on Kubernetes.\n\nQuestion: Which of them knows Kafka?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-009#2",
+    1,
+    0.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#3",
+    2,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-009#1",
+    3,
+    0.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_answer/q18": {
+  "query": "Which of them has a pilot licence?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-003, cand-004, cand-009, cand-011)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-003",
+   "cand-004",
+   "cand-009",
+   "cand-011"
+  ],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Education) B.Sc. Software Engineering, Technion, 2018\n\n[2] (Tamar Klein · cand-009.md › Experience) **Senior Backend Engineer, Cedar Payments** (2022–present)\n\n- Rewrote the payment-routing service in Go; p99 latency fell from 180 ms to 40 ms.\n- Owns the Kafka event bus for 30 services.\n- Runs services on Kubernetes with OpenTelemetry tracing.\n\n**Backend Engineer, Mosaic Media** (2020–2022)\n\n- Built the comments service in Go and PostgreSQL.\n\n[3] (Karim Mansour · cand-003.md › Skills) Kubernetes, Terraform, AWS, Go, Prometheus, Grafana, Helm, CI/CD\n\nQuestion: Which of them has a pilot licence?",
+  "answer": null,
+  "hits": [
+   [
+    "cand-003#4",
+    1,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#3",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-003#2",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_llm/q01": {
+  "query": "What did Fadi Khalil build at Cedar Payments?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Fadi Khalil · cand-014.md › Summary) Backend engineer, five years, Go for services and Python for tooling. Built the merchant onboarding platform at Cedar Payments.\n\n[2] (Fadi Khalil · cand-014.md › Experience) **Backend Engineer, Cedar Payments** (2022–present)\n\n- Built the merchant onboarding platform in Go and PostgreSQL; onboarding time dropped from 5 days to 1.\n- Wrote Python tools for fraud-team data exports.\n\n**Software Engineer, Olive Cloud** (2021–2022)\n\n- Serverless APIs on AWS Lambda.\n\n[3] (Fadi Khalil · cand-014.md › Skills) Go, Python, PostgreSQL, Redis, Docker, AWS Lambda\n\nQuestion: What did Fadi Khalil build at Cedar Payments?",
+  "answer": "[1] Fadi Khalil (cand-014.md › Summary): Backend engineer, five years, Go for services and Python for tooling. Built the merchant onboarding platform at Cedar Payments.…\n[2] Fadi Khalil (cand-014.md › Experience): **Backend Engineer, Cedar Payments** (2022–present)\n\n- Built the merchant onboarding platform in Go and PostgreSQL; onboarding time dropped from 5 days to 1.\n- Wrote Python tools for fraud-team data e…\n[3] Fadi Khalil (cand-014.md › Skills): Go, Python, PostgreSQL, Redis, Docker, AWS Lambda…",
+  "hits": [
+   [
+    "cand-014#1",
+    1,
+    3.3333,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-014#3",
+    2,
+    3.3333,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-014#2",
+    3,
+    -3.3333,
+    "hybrid → rerank (was #5)"
+   ]
+  ]
+ },
+ "no_llm/q02": {
+  "query": "Which candidate built a RAG assistant over support articles?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 7.14,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Lina Haddad · cand-004.md › Experience) **Senior ML Engineer, Orbit Health** (2021–present)\n\n- Built a RAG assistant over 30,000 support articles in Arabic, Hebrew and English; answer accuracy went from 61% to 84% after adding hybrid search and a reranker.\n- Serves PyTorch models on Kubernetes with MLflow tracking and drift alerts.\n- Mentors three junior engineers.\n\n**ML Engineer, Cedar Payments** (2019–2021)\n\n- Trained and deployed the card-fraud model in PyTorch; false positives dropped by 22%.\n- Wrote the feature pipeline in Python and SQL.\n\n[2] (Lina Haddad · cand-004.md › Summary) Machine learning engineer with seven years of shipping models to production, from training to monitoring. Recently built a retrieval-augmented (RAG) assistant for support agents in Arabic and Hebrew.\n\n[3] (Rania Khoury · cand-017.md › Experience) **ML Engineer, Vertex Robotics** (2024–present)\n\n- Built a RAG assistant over 8,000 maintenance manuals; technicians find answers in 30 seconds instead of 10 minutes.\n- Fine-tuned a 1.5B model for Arabic and Hebrew ticket routing and served it with BentoML and Docker.\n- Set up an offline evaluation set of 300 questions.\n\n**Data Analyst, Orbit Health** (2021–2024)\n\n- SQL and Tableau dashboards; moved to ML projects in her last year.\n\nQuestion: Which candidate built a RAG assistant over support articles?",
+  "answer": "[1] Lina Haddad (cand-004.md › Experience): **Senior ML Engineer, Orbit Health** (2021–present)\n\n- Built a RAG assistant over 30,000 support articles in Arabic, Hebrew and English; answer accuracy went from 61% to 84% after adding hybrid search…\n[2] Lina Haddad (cand-004.md › Summary): Machine learning engineer with seven years of shipping models to production, from training to monitoring. Recently built a retrieval-augmented (RAG) assistant for support agents in Arabic and Hebrew.…\n[3] Rania Khoury (cand-017.md › Experience): **ML Engineer, Vertex Robotics** (2024–present)\n\n- Built a RAG assistant over 8,000 maintenance manuals; technicians find answers in 30 seconds instead of 10 minutes.\n- Fine-tuned a 1.5B model for Ara…",
+  "hits": [
+   [
+    "cand-004#3",
+    1,
+    7.1429,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-004#1",
+    2,
+    1.4286,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-017#3",
+    3,
+    1.4286,
+    "hybrid → rerank (was #4)"
+   ]
+  ]
+ },
+ "no_llm/q03": {
+  "query": "Who has built systems that suggest products to online shoppers?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Daniel Levi · cand-011.md › Experience) **ML Engineer, Lumen Retail** (2021–present)\n\n- Built the product-recommendation engine in PyTorch; click-through rate up 14%.\n- Owns the ranking-model training on Airflow and serving on Kubernetes.\n- Introduced a feature store shared by four teams.\n\n**Data Scientist, Sahar Games** (2019–2021)\n\n- Built churn and next-purchase models.\n\n[2] (Dina Hassan · cand-019.md › Experience) **QA Automation Engineer, Olive Cloud** (2024–present)\n\n- Built the Playwright end-to-end suite of 400 tests that runs on every pull request.\n\n[3] (Sami Awad · cand-007.md › Experience) **Senior Data Engineer, Zaitoun Telecom** (2021–present)\n\n- Built the Spark and Airflow pipelines that process 2 TB of call records a day.\n- Streams network events through Kafka into Redshift.\n- Introduced dbt tests; broken dashboards went from weekly to rare.\n\n**Data Engineer, Sahar Games** (2019–2021)\n\n- Built the player-event warehouse on AWS.\n\nQuestion: Who has built systems that suggest products to online shoppers?",
+  "answer": "[1] Daniel Levi (cand-011.md › Experience): **ML Engineer, Lumen Retail** (2021–present)\n\n- Built the product-recommendation engine in PyTorch; click-through rate up 14%.\n- Owns the ranking-model training on Airflow and serving on Kubernetes.\n-…\n[2] Dina Hassan (cand-019.md › Experience): **QA Automation Engineer, Olive Cloud** (2024–present)\n\n- Built the Playwright end-to-end suite of 400 tests that runs on every pull request.…\n[3] Sami Awad (cand-007.md › Experience): **Senior Data Engineer, Zaitoun Telecom** (2021–present)\n\n- Built the Spark and Airflow pipelines that process 2 TB of call records a day.\n- Streams network events through Kafka into Redshift.\n- Intro…",
+  "hits": [
+   [
+    "cand-011#3",
+    1,
+    -3.3333,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-019#3",
+    2,
+    -6.6667,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-007#3",
+    3,
+    -6.6667,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_llm/q04": {
+  "query": "Who made a website much faster to load?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -6.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Eitan Barak · cand-005.md › Experience) **Frontend Developer, Mosaic Media** (2024–present)\n\n- Rebuilt the article page in Next.js; load time dropped from 4.1 s to 1.6 s.\n- Led the WCAG audit and fixed 120 accessibility issues.\n\n[2] (Omar Saleh · cand-008.md › Profile) CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French\n\n[3] (Eitan Barak · cand-005.md › Education) Bootcamp graduate, full-stack web development, 2023\n\nQuestion: Who made a website much faster to load?",
+  "answer": "[1] Eitan Barak (cand-005.md › Experience): **Frontend Developer, Mosaic Media** (2024–present)\n\n- Rebuilt the article page in Next.js; load time dropped from 4.1 s to 1.6 s.\n- Led the WCAG audit and fixed 120 accessibility issues.…\n[2] Omar Saleh (cand-008.md › Profile): CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French…\n[3] Eitan Barak (cand-005.md › Education): Bootcamp graduate, full-stack web development, 2023…",
+  "hits": [
+   [
+    "cand-005#3",
+    1,
+    -6.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-008#0",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-005#4",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_llm/q05": {
+  "query": "And where did he study?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-005)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-005"
+  ],
+  "prompt": "CV passages:\n[1] (Eitan Barak · cand-005.md › Education) Bootcamp graduate, full-stack web development, 2023\n\n[2] (Eitan Barak · cand-005.md › Profile) CAND-005 · Jerusalem · 2 years of experience · Languages: Hebrew, English\n\n[3] (Eitan Barak · cand-005.md › Summary) Frontend developer who cares about accessibility and fast pages.\n\nQuestion: And where did he study?",
+  "answer": "[1] Eitan Barak (cand-005.md › Education): Bootcamp graduate, full-stack web development, 2023…\n[2] Eitan Barak (cand-005.md › Profile): CAND-005 · Jerusalem · 2 years of experience · Languages: Hebrew, English…\n[3] Eitan Barak (cand-005.md › Summary): Frontend developer who cares about accessibility and fast pages.…",
+  "hits": [
+   [
+    "cand-005#4",
+    1,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-005#0",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-005#1",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_llm/q06": {
+  "query": "Which candidates know Kubernetes?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Summary) Platform engineer for eight years. Runs Kubernetes clusters for teams that do not want to think about Kubernetes.\n\n[2] (Lina Haddad · cand-004.md › Skills) Python, PyTorch, MLflow, Kubernetes, Docker, RAG, LLM evaluation, SQL\n\n[3] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[4] (Daniel Levi · cand-011.md › Skills) Python, PyTorch, recommender systems, feature stores, Airflow, Kubernetes, Spark\n\nQuestion: Which candidates know Kubernetes?",
+  "answer": "4 candidates match “kubernetes”:\n- **Karim Mansour** (cand-003.md › Summary): “…Platform engineer for eight years. Runs Kubernetes clusters for teams that do not want to think about Kubernet…”\n- **Lina Haddad** (cand-004.md › Skills): “…Python, PyTorch, MLflow, Kubernetes, Docker, RAG, LLM evaluation, SQL…”\n- **Tamar Klein** (cand-009.md › Skills): “…Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability…”\n- **Daniel Levi** (cand-011.md › Skills): “…hon, PyTorch, recommender systems, feature stores, Airflow, Kubernetes, Spark…”",
+  "hits": [
+   [
+    "cand-003#1",
+    1,
+    0.2239,
+    "graph: kubernetes → cand-003"
+   ],
+   [
+    "cand-004#2",
+    2,
+    0.1443,
+    "graph: kubernetes → cand-004"
+   ],
+   [
+    "cand-009#2",
+    3,
+    0.2309,
+    "graph: kubernetes → cand-009"
+   ],
+   [
+    "cand-011#2",
+    4,
+    0.2264,
+    "graph: kubernetes → cand-011"
+   ]
+  ]
+ },
+ "no_llm/q07": {
+  "query": "Which candidates have worked with Kafka?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Maya Shapiro · cand-006.md › Education) B.Sc. Computer Science, Ben-Gurion University, 2020\n\n[2] (Sami Awad · cand-007.md › Summary) Data engineer who builds pipelines that run every night without anyone noticing them.\n\n[3] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\nQuestion: Which candidates have worked with Kafka?",
+  "answer": "3 candidates match “kafka”:\n- **Maya Shapiro** (cand-006.md › Education): “…B.Sc. Computer Science, Ben-Gurion University, 2020…”\n- **Sami Awad** (cand-007.md › Summary): “…Data engineer who builds pipelines that run every night without anyone noticing them.…”\n- **Tamar Klein** (cand-009.md › Skills): “…Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability…”",
+  "hits": [
+   [
+    "cand-006#4",
+    1,
+    0.2721,
+    "graph: kafka → cand-006"
+   ],
+   [
+    "cand-007#1",
+    2,
+    0.2182,
+    "graph: kafka → cand-007"
+   ],
+   [
+    "cand-009#2",
+    3,
+    0.3463,
+    "graph: kafka → cand-009"
+   ]
+  ]
+ },
+ "no_llm/q08": {
+  "query": "Which candidates are based in Nazareth?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only, city=Nazareth",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Ahmad Nasser · cand-001.md › Skills) Go, PostgreSQL, gRPC, Redis, Docker, REST API design\n\n[2] (Hadi Zoabi · cand-010.md › Experience) **Data Analyst, Orbit Health** (2023–present)\n\n- Built the clinic wait-time report in Power BI; average waiting time fell by 11 minutes after the changes it showed.\n- Writes SQL against the patient-visit warehouse.\n\n**Junior Analyst, Zaitoun Telecom** (2022–2023)\n\n- Automated monthly churn reports with Python.\n\n[3] (Dina Hassan · cand-019.md › Skills) Python, Playwright, Selenium, pytest, CI pipelines\n\nQuestion: Which candidates are based in Nazareth?",
+  "answer": "3 candidates match “nazareth”:\n- **Ahmad Nasser** (cand-001.md › Skills): “…Go, PostgreSQL, gRPC, Redis, Docker, REST API design…”\n- **Hadi Zoabi** (cand-010.md › Experience): “…**Data Analyst, Orbit Health** (2023–present)\n\n- Built the clinic wait-time report in Power BI; average waiting time fel…”\n- **Dina Hassan** (cand-019.md › Skills): “…Python, Playwright, Selenium, pytest, CI pipelines…”",
+  "hits": [
+   [
+    "cand-001#2",
+    1,
+    0.1359,
+    "graph: nazareth → cand-001"
+   ],
+   [
+    "cand-010#3",
+    2,
+    0.3709,
+    "graph: nazareth → cand-010"
+   ],
+   [
+    "cand-019#2",
+    3,
+    0.1609,
+    "graph: nazareth → cand-019"
+   ]
+  ]
+ },
+ "no_llm/q09": {
+  "query": "What does Tamar Klein mainly program in?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 0.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Tamar Klein · cand-009.md › Profile) CAND-009 · Tel Aviv · 6 years of experience · Languages: Hebrew, English\n\n[2] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[3] (Tamar Klein · cand-009.md › Education) B.Sc. Computer Science, Hebrew University of Jerusalem, 2020\n\nQuestion: What does Tamar Klein mainly program in?",
+  "answer": "[1] Tamar Klein (cand-009.md › Profile): CAND-009 · Tel Aviv · 6 years of experience · Languages: Hebrew, English…\n[2] Tamar Klein (cand-009.md › Skills): Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability…\n[3] Tamar Klein (cand-009.md › Education): B.Sc. Computer Science, Hebrew University of Jerusalem, 2020…",
+  "hits": [
+   [
+    "cand-009#0",
+    1,
+    0.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#2",
+    2,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-009#4",
+    3,
+    0.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_llm/q10": {
+  "query": "How many years of experience does Rania Khoury have?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 6.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Rania Khoury · cand-017.md › Profile) CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\n[2] (Rania Khoury · cand-017.md › Summary) Machine learning engineer, five years in data and ML, the last two shipping LLM features: RAG over internal documents and fine-tuned small models served with BentoML.\n\n[3] (Rania Khoury · cand-017.md › Experience) **ML Engineer, Vertex Robotics** (2024–present)\n\n- Built a RAG assistant over 8,000 maintenance manuals; technicians find answers in 30 seconds instead of 10 minutes.\n- Fine-tuned a 1.5B model for Arabic and Hebrew ticket routing and served it with BentoML and Docker.\n- Set up an offline evaluation set of 300 questions.\n\n**Data Analyst, Orbit Health** (2021–2024)\n\n- SQL and Tableau dashboards; moved to ML projects in her last year.\n\nQuestion: How many years of experience does Rania Khoury have?",
+  "answer": "[1] Rania Khoury (cand-017.md › Profile): CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English…\n[2] Rania Khoury (cand-017.md › Summary): Machine learning engineer, five years in data and ML, the last two shipping LLM features: RAG over internal documents and fine-tuned small models served with BentoML.…\n[3] Rania Khoury (cand-017.md › Experience): **ML Engineer, Vertex Robotics** (2024–present)\n\n- Built a RAG assistant over 8,000 maintenance manuals; technicians find answers in 30 seconds instead of 10 minutes.\n- Fine-tuned a 1.5B model for Ara…",
+  "hits": [
+   [
+    "cand-017#0",
+    1,
+    6.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-017#1",
+    2,
+    2.0,
+    "hybrid → rerank (was #5)"
+   ],
+   [
+    "cand-017#3",
+    3,
+    2.0,
+    "hybrid → rerank (was #15)"
+   ]
+  ]
+ },
+ "no_llm/q11": {
+  "query": "Who in Haifa has at least 5 years of experience?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only, city=Haifa, years>=5",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Profile) CAND-003 · Haifa · 8 years of experience · Languages: Arabic, Hebrew, English\n\n[2] (Lina Haddad · cand-004.md › Profile) CAND-004 · Haifa · 7 years of experience · Languages: Arabic, Hebrew, English\n\n[3] (Omar Saleh · cand-008.md › Profile) CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French\n\n[4] (Daniel Levi · cand-011.md › Profile) CAND-011 · Haifa · 6 years of experience · Languages: Hebrew, English\n\n[5] (Fadi Khalil · cand-014.md › Profile) CAND-014 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\n[6] (Rania Khoury · cand-017.md › Profile) CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\nQuestion: Who in Haifa has at least 5 years of experience?",
+  "answer": "6 candidates match “haifa”:\n- **Karim Mansour** (cand-003.md › Profile): “…CAND-003 · Haifa · 8 years of experience · Languages: Arabic, Hebrew, English…”\n- **Lina Haddad** (cand-004.md › Profile): “…CAND-004 · Haifa · 7 years of experience · Languages: Arabic, Hebrew, English…”\n- **Omar Saleh** (cand-008.md › Profile): “…CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French…”\n- **Daniel Levi** (cand-011.md › Profile): “…CAND-011 · Haifa · 6 years of experience · Languages: Hebrew, English…”\n- **Fadi Khalil** (cand-014.md › Profile): “…CAND-014 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English…”\n- **Rania Khoury** (cand-017.md › Profile): “…CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English…”",
+  "hits": [
+   [
+    "cand-003#0",
+    1,
+    0.4238,
+    "graph: haifa → cand-003"
+   ],
+   [
+    "cand-004#0",
+    2,
+    0.4036,
+    "graph: haifa → cand-004"
+   ],
+   [
+    "cand-008#0",
+    3,
+    0.404,
+    "graph: haifa → cand-008"
+   ],
+   [
+    "cand-011#0",
+    4,
+    0.4124,
+    "graph: haifa → cand-011"
+   ],
+   [
+    "cand-014#0",
+    5,
+    0.4959,
+    "graph: haifa → cand-014"
+   ],
+   [
+    "cand-017#0",
+    6,
+    0.4959,
+    "graph: haifa → cand-017"
+   ]
+  ]
+ },
+ "no_llm/q15": {
+  "query": "Which candidate has a pilot licence?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Daniel Levi · cand-011.md › Summary) ML engineer, six years building recommender systems that run in production: candidate generation, ranking models and the pipelines around them.\n\n[2] (Maya Shapiro · cand-006.md › Experience) **Backend Engineer, Harbor Bank** (2021–present)\n\n- Built the event-driven transfer service on Kafka and Spring Boot.\n- Designed the PostgreSQL schema for the new loans ledger.\n\n**Software Developer, Atlas Logistics** (2020–2021)\n\n- Maintained the Java route-planning service.\n\n[3] (Sami Awad · cand-007.md › Education) B.Sc. Computer Engineering, University of Jordan, 2019\n\nQuestion: Which candidate has a pilot licence?",
+  "answer": "[1] Daniel Levi (cand-011.md › Summary): ML engineer, six years building recommender systems that run in production: candidate generation, ranking models and the pipelines around them.…\n[2] Maya Shapiro (cand-006.md › Experience): **Backend Engineer, Harbor Bank** (2021–present)\n\n- Built the event-driven transfer service on Kafka and Spring Boot.\n- Designed the PostgreSQL schema for the new loans ledger.\n\n**Software Developer, …\n[3] Sami Awad (cand-007.md › Education): B.Sc. Computer Engineering, University of Jordan, 2019…",
+  "hits": [
+   [
+    "cand-011#1",
+    1,
+    -3.3333,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-006#3",
+    2,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-007#4",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_llm/q16": {
+  "query": "Who has worked at Google?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 0.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Omar Saleh · cand-008.md › Experience) **Research Scientist, Vertex Robotics** (2020–present)\n\n- Designed a grasp-detection model in TensorFlow; 3 papers at CVPR and ICCV.\n- Built research prototypes; production deployment was done by the platform team.\n\n**Postdoctoral Researcher, University of Haifa** (2017–2020)\n\n- Worked on 3D scene understanding.\n\n[2] (Karim Mansour · cand-003.md › Education) B.Sc. Software Engineering, Technion, 2018\n\n[3] (job-ml-01 · job-ml-01.md › Profile) Location: Haifa (hybrid)\n\nYou will own the models behind our support assistant: retrieval, ranking and evaluation.\n\nQuestion: Who has worked at Google?",
+  "answer": "[1] Omar Saleh (cand-008.md › Experience): **Research Scientist, Vertex Robotics** (2020–present)\n\n- Designed a grasp-detection model in TensorFlow; 3 papers at CVPR and ICCV.\n- Built research prototypes; production deployment was done by the …\n[2] Karim Mansour (cand-003.md › Education): B.Sc. Software Engineering, Technion, 2018…\n[3] job-ml-01 (job-ml-01.md › Profile): Location: Haifa (hybrid)\n\nYou will own the models behind our support assistant: retrieval, ranking and evaluation.…",
+  "hits": [
+   [
+    "cand-008#3",
+    1,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-003#4",
+    2,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "job-ml-01#0",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_llm/q17": {
+  "query": "Which of them knows Kafka?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-003, cand-004, cand-009, cand-011)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-003",
+   "cand-004",
+   "cand-009",
+   "cand-011"
+  ],
+  "prompt": "CV passages:\n[1] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[2] (Tamar Klein · cand-009.md › Experience) **Senior Backend Engineer, Cedar Payments** (2022–present)\n\n- Rewrote the payment-routing service in Go; p99 latency fell from 180 ms to 40 ms.\n- Owns the Kafka event bus for 30 services.\n- Runs services on Kubernetes with OpenTelemetry tracing.\n\n**Backend Engineer, Mosaic Media** (2020–2022)\n\n- Built the comments service in Go and PostgreSQL.\n\n[3] (Tamar Klein · cand-009.md › Summary) Backend engineer, six years, the last four in Go. Builds high-throughput services on Kafka and PostgreSQL and runs them on Kubernetes.\n\nQuestion: Which of them knows Kafka?",
+  "answer": "[1] Tamar Klein (cand-009.md › Skills): Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability…\n[2] Tamar Klein (cand-009.md › Experience): **Senior Backend Engineer, Cedar Payments** (2022–present)\n\n- Rewrote the payment-routing service in Go; p99 latency fell from 180 ms to 40 ms.\n- Owns the Kafka event bus for 30 services.\n- Runs servi…\n[3] Tamar Klein (cand-009.md › Summary): Backend engineer, six years, the last four in Go. Builds high-throughput services on Kafka and PostgreSQL and runs them on Kubernetes.…",
+  "hits": [
+   [
+    "cand-009#2",
+    1,
+    0.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#3",
+    2,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-009#1",
+    3,
+    0.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "no_llm/q18": {
+  "query": "Which of them has a pilot licence?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-003, cand-004, cand-009, cand-011)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-003",
+   "cand-004",
+   "cand-009",
+   "cand-011"
+  ],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Education) B.Sc. Software Engineering, Technion, 2018\n\n[2] (Tamar Klein · cand-009.md › Experience) **Senior Backend Engineer, Cedar Payments** (2022–present)\n\n- Rewrote the payment-routing service in Go; p99 latency fell from 180 ms to 40 ms.\n- Owns the Kafka event bus for 30 services.\n- Runs services on Kubernetes with OpenTelemetry tracing.\n\n**Backend Engineer, Mosaic Media** (2020–2022)\n\n- Built the comments service in Go and PostgreSQL.\n\n[3] (Karim Mansour · cand-003.md › Skills) Kubernetes, Terraform, AWS, Go, Prometheus, Grafana, Helm, CI/CD\n\nQuestion: Which of them has a pilot licence?",
+  "answer": "[1] Karim Mansour (cand-003.md › Education): B.Sc. Software Engineering, Technion, 2018…\n[2] Tamar Klein (cand-009.md › Experience): **Senior Backend Engineer, Cedar Payments** (2022–present)\n\n- Rewrote the payment-routing service in Go; p99 latency fell from 180 ms to 40 ms.\n- Owns the Kafka event bus for 30 services.\n- Runs servi…\n[3] Karim Mansour (cand-003.md › Skills): Kubernetes, Terraform, AWS, Go, Prometheus, Grafana, Helm, CI/CD…",
+  "hits": [
+   [
+    "cand-003#4",
+    1,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#3",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-003#2",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "fake_llm/q01": {
+  "query": "What did Fadi Khalil build at Cedar Payments?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Fadi Khalil · cand-014.md › Summary) Backend engineer, five years, Go for services and Python for tooling. Built the merchant onboarding platform at Cedar Payments.\n\n[2] (Fadi Khalil · cand-014.md › Experience) **Backend Engineer, Cedar Payments** (2022–present)\n\n- Built the merchant onboarding platform in Go and PostgreSQL; onboarding time dropped from 5 days to 1.\n- Wrote Python tools for fraud-team data exports.\n\n**Software Engineer, Olive Cloud** (2021–2022)\n\n- Serverless APIs on AWS Lambda.\n\n[3] (Fadi Khalil · cand-014.md › Skills) Go, Python, PostgreSQL, Redis, Docker, AWS Lambda\n\nQuestion: What did Fadi Khalil build at Cedar Payments?",
+  "answer": "Fake answer to “What did Fadi Khalil build at Cedar Payments?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-014#1",
+    1,
+    3.3333,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-014#3",
+    2,
+    3.3333,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-014#2",
+    3,
+    -3.3333,
+    "hybrid → rerank (was #5)"
+   ]
+  ]
+ },
+ "fake_llm/q02": {
+  "query": "Which candidate built a RAG assistant over support articles?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 7.14,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Lina Haddad · cand-004.md › Experience) **Senior ML Engineer, Orbit Health** (2021–present)\n\n- Built a RAG assistant over 30,000 support articles in Arabic, Hebrew and English; answer accuracy went from 61% to 84% after adding hybrid search and a reranker.\n- Serves PyTorch models on Kubernetes with MLflow tracking and drift alerts.\n- Mentors three junior engineers.\n\n**ML Engineer, Cedar Payments** (2019–2021)\n\n- Trained and deployed the card-fraud model in PyTorch; false positives dropped by 22%.\n- Wrote the feature pipeline in Python and SQL.\n\n[2] (Lina Haddad · cand-004.md › Summary) Machine learning engineer with seven years of shipping models to production, from training to monitoring. Recently built a retrieval-augmented (RAG) assistant for support agents in Arabic and Hebrew.\n\n[3] (Rania Khoury · cand-017.md › Experience) **ML Engineer, Vertex Robotics** (2024–present)\n\n- Built a RAG assistant over 8,000 maintenance manuals; technicians find answers in 30 seconds instead of 10 minutes.\n- Fine-tuned a 1.5B model for Arabic and Hebrew ticket routing and served it with BentoML and Docker.\n- Set up an offline evaluation set of 300 questions.\n\n**Data Analyst, Orbit Health** (2021–2024)\n\n- SQL and Tableau dashboards; moved to ML projects in her last year.\n\nQuestion: Which candidate built a RAG assistant over support articles?",
+  "answer": "Fake answer to “Which candidate built a RAG assistant over support articles?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-004#3",
+    1,
+    7.1429,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-004#1",
+    2,
+    1.4286,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-017#3",
+    3,
+    1.4286,
+    "hybrid → rerank (was #4)"
+   ]
+  ]
+ },
+ "fake_llm/q03": {
+  "query": "Who has built systems that suggest products to online shoppers?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Daniel Levi · cand-011.md › Experience) **ML Engineer, Lumen Retail** (2021–present)\n\n- Built the product-recommendation engine in PyTorch; click-through rate up 14%.\n- Owns the ranking-model training on Airflow and serving on Kubernetes.\n- Introduced a feature store shared by four teams.\n\n**Data Scientist, Sahar Games** (2019–2021)\n\n- Built churn and next-purchase models.\n\n[2] (Dina Hassan · cand-019.md › Experience) **QA Automation Engineer, Olive Cloud** (2024–present)\n\n- Built the Playwright end-to-end suite of 400 tests that runs on every pull request.\n\n[3] (Sami Awad · cand-007.md › Experience) **Senior Data Engineer, Zaitoun Telecom** (2021–present)\n\n- Built the Spark and Airflow pipelines that process 2 TB of call records a day.\n- Streams network events through Kafka into Redshift.\n- Introduced dbt tests; broken dashboards went from weekly to rare.\n\n**Data Engineer, Sahar Games** (2019–2021)\n\n- Built the player-event warehouse on AWS.\n\nQuestion: Who has built systems that suggest products to online shoppers?",
+  "answer": "Fake answer to “Who has built systems that suggest products to online shoppers?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-011#3",
+    1,
+    -3.3333,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-019#3",
+    2,
+    -6.6667,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-007#3",
+    3,
+    -6.6667,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "fake_llm/q04": {
+  "query": "Who made a website much faster to load?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -6.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Eitan Barak · cand-005.md › Experience) **Frontend Developer, Mosaic Media** (2024–present)\n\n- Rebuilt the article page in Next.js; load time dropped from 4.1 s to 1.6 s.\n- Led the WCAG audit and fixed 120 accessibility issues.\n\n[2] (Omar Saleh · cand-008.md › Profile) CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French\n\n[3] (Eitan Barak · cand-005.md › Education) Bootcamp graduate, full-stack web development, 2023\n\nQuestion: Who made a website much faster to load?",
+  "answer": "Fake answer to “Who made a website much faster to load?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-005#3",
+    1,
+    -6.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-008#0",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-005#4",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "fake_llm/q05": {
+  "query": "And where did he study?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-005)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-005"
+  ],
+  "prompt": "CV passages:\n[1] (Eitan Barak · cand-005.md › Education) Bootcamp graduate, full-stack web development, 2023\n\n[2] (Eitan Barak · cand-005.md › Profile) CAND-005 · Jerusalem · 2 years of experience · Languages: Hebrew, English\n\n[3] (Eitan Barak · cand-005.md › Summary) Frontend developer who cares about accessibility and fast pages.\n\nQuestion: And where did he study?",
+  "answer": "Fake answer to “And where did he study?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-005#4",
+    1,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-005#0",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-005#1",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "fake_llm/q06": {
+  "query": "Which candidates know Kubernetes?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Summary) Platform engineer for eight years. Runs Kubernetes clusters for teams that do not want to think about Kubernetes.\n\n[2] (Lina Haddad · cand-004.md › Skills) Python, PyTorch, MLflow, Kubernetes, Docker, RAG, LLM evaluation, SQL\n\n[3] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[4] (Daniel Levi · cand-011.md › Skills) Python, PyTorch, recommender systems, feature stores, Airflow, Kubernetes, Spark\n\nQuestion: Which candidates know Kubernetes?",
+  "answer": "4 candidates match “kubernetes”:\n- **Karim Mansour** (cand-003.md › Summary): “…Platform engineer for eight years. Runs Kubernetes clusters for teams that do not want to think about Kubernet…”\n- **Lina Haddad** (cand-004.md › Skills): “…Python, PyTorch, MLflow, Kubernetes, Docker, RAG, LLM evaluation, SQL…”\n- **Tamar Klein** (cand-009.md › Skills): “…Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability…”\n- **Daniel Levi** (cand-011.md › Skills): “…hon, PyTorch, recommender systems, feature stores, Airflow, Kubernetes, Spark…”",
+  "hits": [
+   [
+    "cand-003#1",
+    1,
+    0.2239,
+    "graph: kubernetes → cand-003"
+   ],
+   [
+    "cand-004#2",
+    2,
+    0.1443,
+    "graph: kubernetes → cand-004"
+   ],
+   [
+    "cand-009#2",
+    3,
+    0.2309,
+    "graph: kubernetes → cand-009"
+   ],
+   [
+    "cand-011#2",
+    4,
+    0.2264,
+    "graph: kubernetes → cand-011"
+   ]
+  ]
+ },
+ "fake_llm/q07": {
+  "query": "Which candidates have worked with Kafka?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Maya Shapiro · cand-006.md › Education) B.Sc. Computer Science, Ben-Gurion University, 2020\n\n[2] (Sami Awad · cand-007.md › Summary) Data engineer who builds pipelines that run every night without anyone noticing them.\n\n[3] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\nQuestion: Which candidates have worked with Kafka?",
+  "answer": "3 candidates match “kafka”:\n- **Maya Shapiro** (cand-006.md › Education): “…B.Sc. Computer Science, Ben-Gurion University, 2020…”\n- **Sami Awad** (cand-007.md › Summary): “…Data engineer who builds pipelines that run every night without anyone noticing them.…”\n- **Tamar Klein** (cand-009.md › Skills): “…Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability…”",
+  "hits": [
+   [
+    "cand-006#4",
+    1,
+    0.2721,
+    "graph: kafka → cand-006"
+   ],
+   [
+    "cand-007#1",
+    2,
+    0.2182,
+    "graph: kafka → cand-007"
+   ],
+   [
+    "cand-009#2",
+    3,
+    0.3463,
+    "graph: kafka → cand-009"
+   ]
+  ]
+ },
+ "fake_llm/q08": {
+  "query": "Which candidates are based in Nazareth?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only, city=Nazareth",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Ahmad Nasser · cand-001.md › Skills) Go, PostgreSQL, gRPC, Redis, Docker, REST API design\n\n[2] (Hadi Zoabi · cand-010.md › Experience) **Data Analyst, Orbit Health** (2023–present)\n\n- Built the clinic wait-time report in Power BI; average waiting time fell by 11 minutes after the changes it showed.\n- Writes SQL against the patient-visit warehouse.\n\n**Junior Analyst, Zaitoun Telecom** (2022–2023)\n\n- Automated monthly churn reports with Python.\n\n[3] (Dina Hassan · cand-019.md › Skills) Python, Playwright, Selenium, pytest, CI pipelines\n\nQuestion: Which candidates are based in Nazareth?",
+  "answer": "3 candidates match “nazareth”:\n- **Ahmad Nasser** (cand-001.md › Skills): “…Go, PostgreSQL, gRPC, Redis, Docker, REST API design…”\n- **Hadi Zoabi** (cand-010.md › Experience): “…**Data Analyst, Orbit Health** (2023–present)\n\n- Built the clinic wait-time report in Power BI; average waiting time fel…”\n- **Dina Hassan** (cand-019.md › Skills): “…Python, Playwright, Selenium, pytest, CI pipelines…”",
+  "hits": [
+   [
+    "cand-001#2",
+    1,
+    0.1359,
+    "graph: nazareth → cand-001"
+   ],
+   [
+    "cand-010#3",
+    2,
+    0.3709,
+    "graph: nazareth → cand-010"
+   ],
+   [
+    "cand-019#2",
+    3,
+    0.1609,
+    "graph: nazareth → cand-019"
+   ]
+  ]
+ },
+ "fake_llm/q09": {
+  "query": "What does Tamar Klein mainly program in?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 0.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Tamar Klein · cand-009.md › Profile) CAND-009 · Tel Aviv · 6 years of experience · Languages: Hebrew, English\n\n[2] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[3] (Tamar Klein · cand-009.md › Education) B.Sc. Computer Science, Hebrew University of Jerusalem, 2020\n\nQuestion: What does Tamar Klein mainly program in?",
+  "answer": "Fake answer to “What does Tamar Klein mainly program in?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-009#0",
+    1,
+    0.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#2",
+    2,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-009#4",
+    3,
+    0.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "fake_llm/q10": {
+  "query": "How many years of experience does Rania Khoury have?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 6.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Rania Khoury · cand-017.md › Profile) CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\n[2] (Rania Khoury · cand-017.md › Summary) Machine learning engineer, five years in data and ML, the last two shipping LLM features: RAG over internal documents and fine-tuned small models served with BentoML.\n\n[3] (Rania Khoury · cand-017.md › Experience) **ML Engineer, Vertex Robotics** (2024–present)\n\n- Built a RAG assistant over 8,000 maintenance manuals; technicians find answers in 30 seconds instead of 10 minutes.\n- Fine-tuned a 1.5B model for Arabic and Hebrew ticket routing and served it with BentoML and Docker.\n- Set up an offline evaluation set of 300 questions.\n\n**Data Analyst, Orbit Health** (2021–2024)\n\n- SQL and Tableau dashboards; moved to ML projects in her last year.\n\nQuestion: How many years of experience does Rania Khoury have?",
+  "answer": "Fake answer to “How many years of experience does Rania Khoury have?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-017#0",
+    1,
+    6.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-017#1",
+    2,
+    2.0,
+    "hybrid → rerank (was #5)"
+   ],
+   [
+    "cand-017#3",
+    3,
+    2.0,
+    "hybrid → rerank (was #15)"
+   ]
+  ]
+ },
+ "fake_llm/q11": {
+  "query": "Who in Haifa has at least 5 years of experience?",
+  "how": "unchanged",
+  "route": "graph",
+  "filters": "current only, city=Haifa, years>=5",
+  "refused": false,
+  "relevance": null,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Profile) CAND-003 · Haifa · 8 years of experience · Languages: Arabic, Hebrew, English\n\n[2] (Lina Haddad · cand-004.md › Profile) CAND-004 · Haifa · 7 years of experience · Languages: Arabic, Hebrew, English\n\n[3] (Omar Saleh · cand-008.md › Profile) CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French\n\n[4] (Daniel Levi · cand-011.md › Profile) CAND-011 · Haifa · 6 years of experience · Languages: Hebrew, English\n\n[5] (Fadi Khalil · cand-014.md › Profile) CAND-014 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\n[6] (Rania Khoury · cand-017.md › Profile) CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English\n\nQuestion: Who in Haifa has at least 5 years of experience?",
+  "answer": "6 candidates match “haifa”:\n- **Karim Mansour** (cand-003.md › Profile): “…CAND-003 · Haifa · 8 years of experience · Languages: Arabic, Hebrew, English…”\n- **Lina Haddad** (cand-004.md › Profile): “…CAND-004 · Haifa · 7 years of experience · Languages: Arabic, Hebrew, English…”\n- **Omar Saleh** (cand-008.md › Profile): “…CAND-008 · Haifa · 9 years of experience · Languages: Arabic, Hebrew, English, French…”\n- **Daniel Levi** (cand-011.md › Profile): “…CAND-011 · Haifa · 6 years of experience · Languages: Hebrew, English…”\n- **Fadi Khalil** (cand-014.md › Profile): “…CAND-014 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English…”\n- **Rania Khoury** (cand-017.md › Profile): “…CAND-017 · Haifa · 5 years of experience · Languages: Arabic, Hebrew, English…”",
+  "hits": [
+   [
+    "cand-003#0",
+    1,
+    0.4238,
+    "graph: haifa → cand-003"
+   ],
+   [
+    "cand-004#0",
+    2,
+    0.4036,
+    "graph: haifa → cand-004"
+   ],
+   [
+    "cand-008#0",
+    3,
+    0.404,
+    "graph: haifa → cand-008"
+   ],
+   [
+    "cand-011#0",
+    4,
+    0.4124,
+    "graph: haifa → cand-011"
+   ],
+   [
+    "cand-014#0",
+    5,
+    0.4959,
+    "graph: haifa → cand-014"
+   ],
+   [
+    "cand-017#0",
+    6,
+    0.4959,
+    "graph: haifa → cand-017"
+   ]
+  ]
+ },
+ "fake_llm/q15": {
+  "query": "Which candidate has a pilot licence?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": -3.33,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Daniel Levi · cand-011.md › Summary) ML engineer, six years building recommender systems that run in production: candidate generation, ranking models and the pipelines around them.\n\n[2] (Maya Shapiro · cand-006.md › Experience) **Backend Engineer, Harbor Bank** (2021–present)\n\n- Built the event-driven transfer service on Kafka and Spring Boot.\n- Designed the PostgreSQL schema for the new loans ledger.\n\n**Software Developer, Atlas Logistics** (2020–2021)\n\n- Maintained the Java route-planning service.\n\n[3] (Sami Awad · cand-007.md › Education) B.Sc. Computer Engineering, University of Jordan, 2019\n\nQuestion: Which candidate has a pilot licence?",
+  "answer": "Fake answer to “Which candidate has a pilot licence?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-011#1",
+    1,
+    -3.3333,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-006#3",
+    2,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-007#4",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "fake_llm/q16": {
+  "query": "Who has worked at Google?",
+  "how": "unchanged",
+  "route": "hybrid",
+  "filters": "current only",
+  "refused": false,
+  "relevance": 0.0,
+  "scope": [],
+  "prompt": "CV passages:\n[1] (Omar Saleh · cand-008.md › Experience) **Research Scientist, Vertex Robotics** (2020–present)\n\n- Designed a grasp-detection model in TensorFlow; 3 papers at CVPR and ICCV.\n- Built research prototypes; production deployment was done by the platform team.\n\n**Postdoctoral Researcher, University of Haifa** (2017–2020)\n\n- Worked on 3D scene understanding.\n\n[2] (Karim Mansour · cand-003.md › Education) B.Sc. Software Engineering, Technion, 2018\n\n[3] (job-ml-01 · job-ml-01.md › Profile) Location: Haifa (hybrid)\n\nYou will own the models behind our support assistant: retrieval, ranking and evaluation.\n\nQuestion: Who has worked at Google?",
+  "answer": "Fake answer to “Who has worked at Google?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-008#3",
+    1,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-003#4",
+    2,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "job-ml-01#0",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "fake_llm/q17": {
+  "query": "Which of them knows Kafka?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-003, cand-004, cand-009, cand-011)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-003",
+   "cand-004",
+   "cand-009",
+   "cand-011"
+  ],
+  "prompt": "CV passages:\n[1] (Tamar Klein · cand-009.md › Skills) Go, PostgreSQL, Kafka, Kubernetes, gRPC, Redis, observability\n\n[2] (Tamar Klein · cand-009.md › Experience) **Senior Backend Engineer, Cedar Payments** (2022–present)\n\n- Rewrote the payment-routing service in Go; p99 latency fell from 180 ms to 40 ms.\n- Owns the Kafka event bus for 30 services.\n- Runs services on Kubernetes with OpenTelemetry tracing.\n\n**Backend Engineer, Mosaic Media** (2020–2022)\n\n- Built the comments service in Go and PostgreSQL.\n\n[3] (Tamar Klein · cand-009.md › Summary) Backend engineer, six years, the last four in Go. Builds high-throughput services on Kafka and PostgreSQL and runs them on Kubernetes.\n\nQuestion: Which of them knows Kafka?",
+  "answer": "Fake answer to “Which of them knows Kafka?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-009#2",
+    1,
+    0.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#3",
+    2,
+    0.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-009#1",
+    3,
+    0.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ },
+ "fake_llm/q18": {
+  "query": "Which of them has a pilot licence?",
+  "how": "memory: searched within the previous results",
+  "route": "hybrid",
+  "filters": "current only, within the previous results (cand-003, cand-004, cand-009, cand-011)",
+  "refused": false,
+  "relevance": null,
+  "scope": [
+   "cand-003",
+   "cand-004",
+   "cand-009",
+   "cand-011"
+  ],
+  "prompt": "CV passages:\n[1] (Karim Mansour · cand-003.md › Education) B.Sc. Software Engineering, Technion, 2018\n\n[2] (Tamar Klein · cand-009.md › Experience) **Senior Backend Engineer, Cedar Payments** (2022–present)\n\n- Rewrote the payment-routing service in Go; p99 latency fell from 180 ms to 40 ms.\n- Owns the Kafka event bus for 30 services.\n- Runs services on Kubernetes with OpenTelemetry tracing.\n\n**Backend Engineer, Mosaic Media** (2020–2022)\n\n- Built the comments service in Go and PostgreSQL.\n\n[3] (Karim Mansour · cand-003.md › Skills) Kubernetes, Terraform, AWS, Go, Prometheus, Grafana, Helm, CI/CD\n\nQuestion: Which of them has a pilot licence?",
+  "answer": "Fake answer to “Which of them has a pilot licence?” from 3 passages [1].",
+  "hits": [
+   [
+    "cand-003#4",
+    1,
+    -10.0,
+    "hybrid → rerank (was #1)"
+   ],
+   [
+    "cand-009#3",
+    2,
+    -10.0,
+    "hybrid → rerank (was #2)"
+   ],
+   [
+    "cand-003#2",
+    3,
+    -10.0,
+    "hybrid → rerank (was #3)"
+   ]
+  ]
+ }
+}

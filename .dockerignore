@@ -1,0 +1,9 @@
+# Only what the image needs goes into the build: the package and the requirement files. Everything else stays out,
+# above all .env (keys), data/ (CVs), index/ (CV text), secrets/ (passwords) and traces/.
+*
+!cv_rag/
+!requirements-api.txt
+!constraints.txt
+!docker/entrypoint.sh
+**/__pycache__
+**/*.pyc

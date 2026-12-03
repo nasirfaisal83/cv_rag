@@ -1,0 +1,25 @@
+# OpenSearch for cv_rag (compose.yml, profile "search"). Security on, with OUR certificates and users only: the image's
+# demo set-up is switched off (DISABLE_INSTALL_DEMO_CONFIG), because it ships users whose passwords equal their names
+# and certificates anyone can download. The certificates and the users are made by docker/make_secrets.py.
+cluster.name: cv_rag
+network.host: 0.0.0.0                       # inside the container; compose publishes 9200 on 127.0.0.1 only
+action.auto_create_index: "-cv_rag-*,+*"     # cv_rag's indexes only as cv_rag builds them, never by a stray write
+
+plugins.security.ssl.transport.pemcert_filepath: certs/node.pem
+plugins.security.ssl.transport.pemkey_filepath: certs/node-key.pem
+plugins.security.ssl.transport.pemtrustedcas_filepath: certs/root-ca.pem
+plugins.security.ssl.transport.enforce_hostname_verification: false
+plugins.security.ssl.http.enabled: true
+plugins.security.ssl.http.pemcert_filepath: certs/node.pem
+plugins.security.ssl.http.pemkey_filepath: certs/node-key.pem
+plugins.security.ssl.http.pemtrustedcas_filepath: certs/root-ca.pem
+
+plugins.security.allow_default_init_securityindex: true      # the users and roles come from config/opensearch-security at first start
+plugins.security.authcz.admin_dn:
+  - "CN=admin,OU=cv_rag,O=cv_rag"
+plugins.security.nodes_dn:
+  - "CN=opensearch,OU=cv_rag,O=cv_rag"
+plugins.security.restapi.roles_enabled: ["all_access"]
+plugins.security.audit.type: noop                            # an audit log would keep request bodies: CV text
+plugins.security.check_snapshot_restore_write_privileges: true
+plugins.security.enable_snapshot_restore_privilege: true

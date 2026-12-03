@@ -1,0 +1,20 @@
+# What the API image installs: requirements.txt without the demo (gradio), the local LLM (accelerate) and the tests.
+# torch is installed before this file, from PyTorch's CPU index (see Dockerfile). Versions come from constraints.txt.
+numpy>=1.24
+torch>=2.2
+sentence-transformers>=3.0
+transformers>=4.43
+chromadb>=0.5
+networkx>=3.0
+rich>=13.0
+pypdf>=4.0
+python-docx>=1.1
+pydantic>=2.7
+pydantic-settings>=2.3
+fastapi>=0.115
+uvicorn>=0.30
+sqlalchemy>=2.1,<2.2
+langgraph>=1.2,<2
+redis>=5,<7
+psycopg[binary]>=3.2,<4
+opensearch-py>=2.7,<3

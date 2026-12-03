@@ -1,0 +1,16 @@
+# The roles of OpenSearch for cv_rag. cv_rag_role may do everything with its own indexes (cv_rag-*), and nothing else:
+# not read another index, not see the security settings, not change the cluster.
+_meta:
+  type: "roles"
+  config_version: 2
+
+cv_rag_role:
+  reserved: false
+  cluster_permissions:
+    - "cluster_monitor"
+    - "cluster_composite_ops"
+  index_permissions:
+    - index_patterns:
+        - "cv_rag-*"
+      allowed_actions:
+        - "indices_all"

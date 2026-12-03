@@ -1,0 +1,36 @@
+<!-- ClickHouse for Langfuse (compose.yml, profile trace), told to stay small: one HR user's traces, on a machine
+     where Docker has about 7.6 GB. It may use 80% of its container's memory limit, keeps a small mark cache, logs
+     warnings only, and does not keep the tables it would otherwise fill about itself (metrics, traces of its own
+     threads, every log line again): they grow without end and nothing here reads them. query_log is among them on
+     purpose: it would keep the text of every query, and a search typed into Langfuse's page can be a person's name.
+     Files that a rewrite has replaced are removed after one minute, not eight, and a table with nothing to do is
+     looked at again after 30 seconds at most, not ten minutes: a deleted trace must leave the disk soon
+     (docker/langfuse-sweep-rows.sh asks for the rewrite; measured in phase 11). -->
+<clickhouse>
+    <max_server_memory_usage_to_ram_ratio>0.8</max_server_memory_usage_to_ram_ratio>
+    <background_processing_pool_task_sleep_seconds_when_no_work_max>30</background_processing_pool_task_sleep_seconds_when_no_work_max>
+    <mark_cache_size>268435456</mark_cache_size>
+    <logger>
+        <level>warning</level>
+    </logger>
+    <merge_tree>
+        <old_parts_lifetime>60</old_parts_lifetime>
+    </merge_tree>
+    <query_log remove="1"/>
+    <metric_log remove="1"/>
+    <asynchronous_metric_log remove="1"/>
+    <trace_log remove="1"/>
+    <text_log remove="1"/>
+    <latency_log remove="1"/>
+    <error_log remove="1"/>
+    <query_metric_log remove="1"/>
+    <processors_profile_log remove="1"/>
+    <opentelemetry_span_log remove="1"/>
+    <asynchronous_insert_log remove="1"/>
+    <part_log remove="1"/>
+    <query_thread_log remove="1"/>
+    <query_views_log remove="1"/>
+    <session_log remove="1"/>
+    <backup_log remove="1"/>
+    <blob_storage_log remove="1"/>
+</clickhouse>

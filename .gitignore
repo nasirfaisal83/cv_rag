@@ -1,0 +1,20 @@
+.venv/
+venv/
+index/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.env
+archive/
+traces/
+*.db
+*.sqlite
+secrets/
+
+# Local working notes and tooling: not part of the project
+CLAUDE.md
+.claude/
+.playwright-mcp/
+.agents/
+skills-lock.json
